@@ -65,7 +65,12 @@ export default function App() {
       </div>
 
       <div>
-        <InputSingleFile form={form} {...form.register("file")} />
+        <InputSingleFile
+          allowedExtensions={["png", "jpg", "jpeg", "webp"]}
+          maxFileSize={50}
+          form={form}
+          {...form.register("file")}
+        />
       </div>
     </div>
   );
