@@ -1,13 +1,13 @@
 import React from "react";
 import { type VariantProps, tv } from "tailwind-variants";
 
-export const imageFilePreviewVariants = tv({
+export const imagePreviewVariants = tv({
   base: `
    rounded-lg overflow-hidden
   `,
 });
 
-export const imageFilePreviewImageVariants = tv({
+export const imagePreviewImageVariants = tv({
   base: `
    w-full h-full object-cover
   `,
@@ -15,20 +15,20 @@ export const imageFilePreviewImageVariants = tv({
 
 interface ImageFilePreviewProps
   extends
-    VariantProps<typeof imageFilePreviewVariants>,
+    VariantProps<typeof imagePreviewVariants>,
     React.ComponentProps<"img"> {
   imageClassName?: string;
 }
 
-export default function ImageFilePreview({
+export default function ImagePreview({
   className,
   imageClassName,
   ...props
 }: ImageFilePreviewProps) {
   return (
-    <div className={imageFilePreviewVariants({ className })} {...props}>
+    <div className={imagePreviewVariants({ className })} {...props}>
       <img
-        className={imageFilePreviewImageVariants({ className: imageClassName })}
+        className={imagePreviewImageVariants({ className: imageClassName })}
         {...props}
       />
     </div>
