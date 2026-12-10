@@ -43,7 +43,7 @@ interface InputSingleFileProps
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   form: any;
   allowedExtensions: string[];
-  maxFileSize: number;
+  maxFileSizeInMB: number;
   replaceBy: React.ReactNode;
 }
 
@@ -52,7 +52,7 @@ export default function InputSingleFile({
   error,
   form,
   allowedExtensions,
-  maxFileSize,
+  maxFileSizeInMB,
   replaceBy,
   ...props
 }: InputSingleFileProps) {
@@ -62,19 +62,21 @@ export default function InputSingleFile({
     () => formValues[name]?.[0],
     [formValues, name],
   );
-  const { fileExtension, fileSize } = useMemo(() => {
-    return {
+
+  const { fileExtension, fileSize } = useMemo(
+    () => ({
       fileExtension: formFile?.name?.split(".")?.pop()?.toLowerCase() || "",
       fileSize: formFile?.size || 0,
-    };
-  }, [formFile]);
+    }),
+    [formFile],
+  );
 
   function isValidExtension() {
     return allowedExtensions.includes(fileExtension);
   }
 
   function isValidSize() {
-    return fileSize <= maxFileSize * 1024 * 1024; // Convert MB to bytes
+    return fileSize <= maxFileSizeInMB * 1024 * 1024;
   }
 
   function isValidFile() {
@@ -109,25 +111,24 @@ export default function InputSingleFile({
           <div className="flex flex-col gap-1 mt-1">
             {formFile && !isValidExtension() && (
               <Text variant="label-small" className="text-accent-red">
-                Tipo de arquivo inválido. Permitido:{" "}
-                {allowedExtensions.join(", ")}
+                Tipo de arquivo inválido
               </Text>
             )}
             {formFile && !isValidSize() && (
               <Text variant="label-small" className="text-accent-red">
-                O tamanho do arquivo excede o limite permitido.
+                Tamanho do arquivo ultrapassa o máximo
               </Text>
             )}
             {error && (
               <Text variant="label-small" className="text-accent-red">
-                Erro no campo
+                {error}
               </Text>
             )}
           </div>
         </>
       ) : (
         <>
-          <div>{replaceBy}</div>
+          {replaceBy}
           <div className="flex gap-3 items-center border border-solid border-border-primary mt-5 p-3 rounded">
             <Icon svg={FileImageIcon} className="fill-white w-6 h-6" />
             <div className="flex flex-col">

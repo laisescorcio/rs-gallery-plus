@@ -8,8 +8,8 @@ import { useNavigate } from "react-router";
 import cx from "classnames";
 
 interface PhotosNavigatorProps extends React.ComponentProps<"div"> {
-  previousPhotoId?: string;
-  nextPhotoId?: string;
+  previousPhotoId?: string | null;
+  nextPhotoId?: string | null;
   loading?: boolean;
 }
 
