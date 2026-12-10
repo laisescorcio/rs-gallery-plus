@@ -3,8 +3,8 @@ import { fetcher } from "../../../helpers/api";
 import type { Photo } from "../models/photo";
 
 interface PhotoDetailResponse extends Photo {
-  nextPhotoId?: string;
-  previousePhotoId?: string;
+  nextPhotoId: string | null;
+  previousPhotoId: string | null;
 }
 
 export default function usePhoto(id?: string) {
@@ -16,7 +16,7 @@ export default function usePhoto(id?: string) {
   return {
     photo: data,
     nextPhotoId: data?.nextPhotoId,
-    previousPhotoId: data?.previousePhotoId,
+    previousPhotoId: data?.previousPhotoId,
     isLoadingPhoto: isLoading,
   };
 }

@@ -12,8 +12,12 @@ import type { Photo } from "../contexts/photos/models/photo";
 
 export default function PagePhotoDetails() {
   const { id } = useParams();
-  const { photo, isLoadingPhoto } = usePhoto(id);
+  const { photo, isLoadingPhoto, previousPhotoId, nextPhotoId } = usePhoto(id);
   const { albums, isLoadingAlbums } = useAlbums();
+
+  function handleDeletePhoto() {
+    console.log("delete");
+  }
 
   if (!isLoadingPhoto && !photo) {
     return <div>Foto não encontrada</div>;
@@ -30,7 +34,11 @@ export default function PagePhotoDetails() {
           <Skeleton className="w-48 h-8" />
         )}
 
-        <PhotosNavigator />
+        <PhotosNavigator
+          loading={isLoadingPhoto}
+          previousPhotoId={previousPhotoId}
+          nextPhotoId={nextPhotoId}
+        />
       </header>
 
       <div className="grid grid-cols-[21rem_1fr] gap-24">
@@ -46,7 +54,9 @@ export default function PagePhotoDetails() {
           )}
 
           {!isLoadingPhoto ? (
-            <Button variant="destructive">Excluir</Button>
+            <Button variant="destructive" onClick={handleDeletePhoto}>
+              Excluir
+            </Button>
           ) : (
             <Skeleton className="w-20 h-10" />
           )}
