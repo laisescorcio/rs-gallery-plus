@@ -34,13 +34,28 @@ export default function PhotoNewDialog({ trigger }: PhotoNewDialogProps) {
   const { albums, isLoadingAlbums } = useAlbums();
 
   const file = form.watch("file");
-  const fileSrc = file?.[0] ? URL.createObjectURL(file[0]) : undefined;
+  const fileSource = file?.[0] ? URL.createObjectURL(file[0]) : undefined;
+
+  const albumsIds = form.watch("albumsIds");
 
   useEffect(() => {
     if (!modalOpen) {
       form.reset();
     }
   }, [modalOpen, form]);
+
+  function handleToggleAlbum(albumId: string) {
+    const albumsIds = form.getValues("albumsIds") || [];
+    const albumsSet = new Set(albumsIds);
+
+    if (albumsSet.has(albumId)) {
+      albumsSet.delete(albumId);
+    } else {
+      albumsSet.add(albumId);
+    }
+
+    form.setValue("albumsIds", Array.from(albumsSet));
+  }
 
   function handleSubmit(payload: PhotoNewFormSchema) {
     console.log(payload);
@@ -71,7 +86,9 @@ export default function PhotoNewDialog({ trigger }: PhotoNewDialogProps) {
               form={form}
               allowedExtensions={["png", "jpg", "jpeg"]}
               maxFileSizeInMB={50}
-              replaceBy={<ImagePreview src={fileSrc} className="w-full h-56" />}
+              replaceBy={
+                <ImagePreview src={fileSource} className="w-full h-56" />
+              }
               error={form.formState.errors.file?.message}
               {...form.register("file")}
             />
@@ -85,9 +102,12 @@ export default function PhotoNewDialog({ trigger }: PhotoNewDialogProps) {
                   albums.map((album) => (
                     <Button
                       key={album.id}
-                      variant="ghost"
+                      variant={
+                        albumsIds?.includes(album.id) ? "primary" : "ghost"
+                      }
                       size="sm"
                       className="truncate"
+                      onClick={() => handleToggleAlbum(album.id)}
                     >
                       {album.title}
                     </Button>
