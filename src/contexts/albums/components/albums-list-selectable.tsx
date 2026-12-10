@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useTransition } from "react";
 import Divider from "../../../components/divider";
 import InputCheckbox from "../../../components/input-checkbox";
 import Skeleton from "../../../components/skeleton";
@@ -19,7 +19,7 @@ export default function AlbumsListSelectable({
   loading,
 }: AlbumsListSelectableProps) {
   const { managePhotoOnAlbum } = usePhotoAlbums();
-  const [isUpdatingPhoto, setIsUpdatingPhoto] = React.useTransition();
+  const [isUpdatingPhoto, setIsUpdatingPhoto] = useTransition();
 
   function isChecked(albumId: string) {
     return photo?.albums?.some((album) => album.id === albumId);

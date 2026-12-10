@@ -58,7 +58,7 @@ export default function InputSingleFile({
 }: InputSingleFileProps) {
   const formValues = useWatch({ control: form.control });
   const name = props.name || "";
-  const formFile: File = React.useMemo(
+  const formFile: File = useMemo(
     () => formValues[name]?.[0],
     [formValues, name],
   );

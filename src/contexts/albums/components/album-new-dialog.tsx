@@ -17,7 +17,7 @@ import usePhotos from "../../photos/hooks/use-photos";
 import { useForm } from "react-hook-form";
 import { albumNewFormSchema, type AlbumNewFormSchema } from "../schemas";
 import { zodResolver } from "@hookform/resolvers/zod";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useTransition } from "react";
 import useAlbum from "../hooks/use-album";
 
 interface AlbumNewDialogProps {
@@ -31,7 +31,7 @@ export default function AlbumNewDialog({ trigger }: AlbumNewDialogProps) {
   });
   const { photos, isLoadingPhotos } = usePhotos();
   const { createAlbum } = useAlbum();
-  const [isCreatingAlbum, setIsCreatingAlbum] = React.useTransition();
+  const [isCreatingAlbum, setIsCreatingAlbum] = useTransition();
 
   function handleTogglePhoto(selected: boolean, photoId: string) {
     const photosIds = form.getValues("photosIds") || [];
